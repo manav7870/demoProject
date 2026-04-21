@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>😴 Sleep Log</h1>
+
+<div class="form-card">
+  <h2>Log Sleep</h2>
+  <form method="POST" action="{{ url_for('add_sleep') }}">
+    <div class="form-row">
+      <label>Bed Time
+        <input type="time" name="bed_time" required />
+      </label>
+      <label>Wake Time
+        <input type="time" name="wake_time" required />
+      </label>
+    </div>
+    <button type="submit" class="btn">Log Sleep</button>
+  </form>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Date</th><th>Bed Time</th><th>Wake Time</th><th>Duration</th><th>Quality</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for s in logs %}
+    {% set hrs = s.duration() %}
+    <tr>
+      <td>{{ s.date }}</td>
+      <td>{{ s.bed_time }}</td>
+      <td>{{ s.wake_time }}</td>
+      <td>{{ "%.1f"|format(hrs) }}h</td>
+      <td><span class="badge {% if hrs >= 7 %}good{% else %}warn{% endif %}">
+        {% if hrs >= 7 %}Good{% else %}Low{% endif %}
+      </span></td>
+      <td><a href="{{ url_for('delete_sleep', id=s.id) }}" class="del">✕</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="empty">No sleep logged yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

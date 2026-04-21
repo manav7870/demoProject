@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>👤 Profile</h1>
+
+<div class="form-card">
+  <form method="POST">
+    <div class="form-row">
+      <label>Name
+        <input type="text" name="name" value="{{ user.name }}" required />
+      </label>
+      <label>Age
+        <input type="number" name="age" value="{{ user.age }}" min="1" required />
+      </label>
+    </div>
+    <div class="form-row">
+      <label>Weight (kg)
+        <input type="number" step="0.1" name="weight" value="{{ user.weight }}" required />
+      </label>
+      <label>Height (cm)
+        <input type="number" step="0.1" name="height" value="{{ user.height }}" required />
+      </label>
+      <label>Daily Calorie Goal
+        <input type="number" name="calorie_goal" value="{{ user.calorie_goal }}" required />
+      </label>
+    </div>
+    <button type="submit" class="btn">Save</button>
+  </form>
+  <p class="sub" style="margin-top:1rem">Estimated BMR: <strong>{{ user.bmr() }} kcal/day</strong></p>
+</div>
+{% endblock %}

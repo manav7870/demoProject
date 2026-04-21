@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Dashboard <span class="date">{{ today.strftime('%B %d, %Y') }}</span></h1>
+
+<div class="cards">
+
+  <!-- Calories -->
+  <div class="card">
+    <h2>🍽 Calories</h2>
+    <div class="big-num">{{ total_calories }} <span>/ {{ user.calorie_goal }} kcal</span></div>
+    <div class="progress-bar">
+      <div class="progress-fill {% if total_calories > user.calorie_goal %}over{% endif %}"
+           style="width: {{ [total_calories / user.calorie_goal * 100, 100] | min }}%"></div>
+    </div>
+    <p class="sub">Burned: {{ total_burned }} kcal &nbsp;|&nbsp; Net: {{ total_calories - total_burned }} kcal</p>
+  </div>
+
+  <!-- Workout -->
+  <div class="card">
+    <h2>🏋 Workout</h2>
+    {% if workouts %}
+      <ul class="compact-list">
+        {% for w in workouts %}
+          <li>{{ w.exercise }} — {{ w.sets }}×{{ w.reps }}
+            {% if w.weight_kg %} @ {{ w.weight_kg }}kg{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">No workout logged today.</p>
+    {% endif %}
+    <a href="{{ url_for('workout') }}" class="btn-sm">Log Workout</a>
+  </div>
+
+  <!-- Sleep -->
+  <div class="card">
+    <h2>😴 Sleep</h2>
+    {% if sleep %}
+      <div class="big-num">{{ sleep_hours }}h
+        <span class="badge {% if sleep_hours >= 7 %}good{% else %}warn{% endif %}">
+          {% if sleep_hours >= 7 %}Good{% else %}Low{% endif %}
+        </span>
+      </div>
+      <p class="sub">{{ sleep.bed_time }} → {{ sleep.wake_time }}</p>
+    {% else %}
+      <p class="empty">No sleep logged today.</p>
+    {% endif %}
+    <a href="{{ url_for('sleep') }}" class="btn-sm">Log Sleep</a>
+  </div>
+
+  <!-- BMR -->
+  <div class="card">
+    <h2>⚡ BMR</h2>
+    <div class="big-num">{{ user.bmr() }} <span>kcal/day</span></div>
+    <p class="sub">Based on your profile</p>
+    <a href="{{ url_for('profile') }}" class="btn-sm">Edit Profile</a>
+  </div>
+
+</div>
+{% endblock %}

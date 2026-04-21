@@ -1,0 +1,6 @@
+tracker.db
+__pycache__/
+*.pyc
+*.pyo
+.env
+instance/
